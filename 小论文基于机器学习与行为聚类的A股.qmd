@@ -36,7 +36,7 @@ editor: visual
 
 为此，本文提出一个融合行为聚类 + 机器学习分类 + 监管事件回溯的三维分析框架，旨在揭示“忽悠式重组”的运作机制，并为监管科技（RegTech）提供技术支撑。
 
-## 二、数据来源与预处理（Data & Preprocessing） 
+## 二、数据来源与预处理（Data & Preprocessing）
 
 ### 2.1 数据来源
 
@@ -95,10 +95,10 @@ model_clust <- learner_kmeans$train(task_clust)
 features$cluster <- model_clust$prediction()$data$response
 ```
 
-### 3.1 四类企业画像 
+### 3.1 四类企业画像
 
 |  |  |  |  |
-|---------|--------------------------|------------|--------------------------|
+|----|----|----|----|
 |  |  |  |  |
 | Cluster | 名称 | 特征描述 | 代表公司 |
 |  |  |  |  |
@@ -182,7 +182,6 @@ knitr::kable(high_risk_list, caption = "**高危重组嫌疑股名单（Top 10�
 这是论文中最有力的证据链展示部分。 时间轴内容（基于公开信息 + 数据推断）：
 
 ```{mermaid}
-#|echo: false
 timeline
     title 天普股份重大资产重组事件时间轴
     section 2024年Q4
