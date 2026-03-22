@@ -1,0 +1,107 @@
+---
+title: "订单交付提醒预警系统"
+output: 
+  flexdashboard::flex_dashboard:
+    theme:
+      bg: "#101010"
+      fg: "#FDF7F7" 
+      primary: "#ED79F9"
+      base_font:
+        google: Prompt
+      code_font:
+        google: JetBrains Mono
+    orientation: columns
+    vertical_layout: fill
+---
+
+```{r setup, include=FALSE}
+library(flexdashboard)
+# Install thematic and un-comment for themed static plots (i.e., ggplot2)
+# thematic::thematic_rmd()
+order_data <- data.frame(
+  单号 = c("202012010003", "202012010004", "202012010005", "202012010006"),
+  要求达到时间 = as.POSIXct(c("2020-12-02 07:02", "2020-12-02 07:02", "2020-12-02 07:02", "2020-12-02 07:02"), format = "%Y-%m-%d %H:%M"),
+  安全库存量 = c(60000, 50000, NA, NA),
+  库存数量 = c(1500000, 1000000, 40000, 50000)
+)
+
+expiration_data <- data.frame(
+  名称 = c("kiri奶油奶酪", "桂圆肉"),
+  安全库存量 = c(150000, 54000),
+  库存数量 = c(100000, 50000),
+  生产日期 = as.Date(c("2019-12-01", "2019-12-01")),
+  保质期 = c(60, 40)
+)
+
+flex_order_data <- flex_data(
+  data = order_data,
+  title = "订单交付提醒预警",
+  x = "单号",
+  y = "库存数量与安全库存量（单位：个）",
+  y_max = max(order_data$安全库存量, na.rm = TRUE) * 1.2, # 设置y轴最大值
+  y_min = 0,
+  group_by = "是否达到安全库存量", # 假设需要分组显示是否达到安全库存量
+  group_values = c("是" = order_data$库存数量 >= order_data$安全库存量, "否" = order_data$库存数量 < order_data$安全库存量),
+  color = ifelse(order_data$库存数量 >= order_data$安全库存量, "绿色", "红色") # 根据库存数量是否达到安全库存量设置颜色
+  )
+
+```
+
+Column {data-width=650 .tabset}
+-----------------------------------------------------------------------
+
+### 订单交付提醒预警
+
+```{r}
+
+flex_order_graph <- flex_graph(
+  data = flex_order_data,
+  x_axis_title = "订单单号",
+  y_axis_title = "库存数量",
+  bar_width = 0.5,
+  color_scheme = "自定义",
+  legend_title = "是否达到安全库存量"
+)
+
+print(flex_order_graph)
+```
+
+### 物料保质期到期预警
+
+```{r}
+expiration_flex_data <- flex_data(
+  data = expiration_data,
+  title = "物料保质期到期预警",
+  x = "名称",
+  y = "库存数量（单位：个）",
+  color = "蓝色",
+  tooltip = paste0("名称: ", expiration_data$名称, "<br>", "安全库存量: ", expiration_data$安全库存量, "<br>", "库存数量: ", expiration_data$库存数量, "<br>", "生产日期: ", format(expiration_data$生产日期, "%Y-%m-%d"), "<br>", "保质期: ", expiration_data$保质期, "天")
+)
+
+expiration_flex_graph <- flex_graph(
+  data = expiration_flex_data,
+  x_axis_title = "物料名称",
+  y_axis_title = "库存数量",
+  point_size = 10,
+  color_scheme = "蓝色",
+  tooltip_enabled = TRUE
+)
+
+print(expiration_flex_graph)
+```
+
+Column {data-width=350}
+-----------------------------------------------------------------------
+
+### Chart C
+
+```{r}
+
+```
+
+### Chart D
+
+```{r}
+
+```
+

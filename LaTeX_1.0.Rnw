@@ -1,0 +1,26 @@
+\documentclass{article}
+
+   LaTeX First Learning!
+
+\SweaveOpts{concordance=TRUE}
+
+\begin{document}
+ 
+  Once upon a time someone and had to do a research on the effect of psychosis amongst 
+grassoppers. This was very important!
+   
+
+\Section{Methods}
+
+\paragraph{participants} Ten grasshoppers.
+
+\paragraph{Materials} A computer and halugenic drugs.
+
+\section{Results}
+
+Taking drugs made grasshoppers significantly more psychotic($p<0.05)
+
+\section{Discussion}
+Grasshoppers should actively avoid taking halugenic drugs!
+
+\end{document}

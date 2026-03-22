@@ -1,0 +1,11 @@
+Importance of Exploratory Data Analysis(EDA):
+skimr
+psych
+corrplot
+PerformanceAnalytics
+GGally
+DataExplorer
+summarytools
+SmartEDA
+janitor
+inspectdf
